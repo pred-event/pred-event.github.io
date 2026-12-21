@@ -331,3 +331,16 @@ header.wrap{grid-template-columns:42% 56%;gap:2%;min-height:min(74svh,890px);pad
 
 .panels figcaption{flex-wrap:wrap}
 @media(max-width:480px){.bar{font-size:.92rem;grid-template-columns:4.8rem 1fr 3rem;gap:.4rem}.images b{font-size:.8rem}.film-labels span{font-size:.77rem}}
+
+/* Paper resources */
+.intro .actions{width:100%;max-width:500px;display:grid;grid-template-columns:1fr 1.25fr 1fr 1fr;gap:clamp(5px,.6vw,10px)}
+.intro .actions a,.intro .actions .code-soon{justify-content:center;gap:.38rem;font-size:clamp(.81rem,1.02vw,.96rem);padding:0 .2rem;height:52px}
+.intro .actions svg{display:block;width:17px;height:17px;flex:none}
+.intro .actions .code-soon{background:#b3dced07;color:#beccd5;border:1px solid #c5e2ef38;cursor:default;opacity:1}
+.intro .code-soon svg{fill:currentColor;stroke:none}
+.code-soon span{line-height:1.2}
+.code-soon small{display:block;font-size:.68rem;color:#adc1cc;white-space:nowrap;line-height:1.3}
+@media(max-width:470px),(min-width:931px) and (max-width:1070px){
+ .intro .actions{grid-template-columns:1fr 1fr;max-width:355px;gap:.55rem}
+ .intro .actions a,.intro .actions .code-soon{height:48px;gap:.55rem;font-size:.91rem}
+}
