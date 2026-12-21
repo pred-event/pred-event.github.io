@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRED: Proprioception-Aware Event-Stream Decomposition for Independently Moving Objects Segmentation and Forecasting on Humanoids</title>
+<meta name="citation_title" content="PRED: Proprioception-Aware Event-Stream Decomposition for Independently Moving Objects Segmentation and Forecasting on Humanoids">
+<meta name="citation_author" content="Guanxiang Jing">
+<meta name="citation_author" content="Zhiling Chen">
+<meta name="citation_author" content="Jingzhan Ge">
+<meta name="citation_author" content="Ruimin Chen">
+<meta name="citation_author" content="Mohsen Imani">
+<meta name="citation_author" content="Farhad Imani">
+<meta name="citation_publication_date" content="2026/12/15">
+<meta name="citation_arxiv_id" content="2612.23708">
+<meta name="citation_pdf_url" content="https://arxiv.org/pdf/2612.23708">
+<link rel="canonical" href="https://pred-event.github.io/">
+<meta property="og:url" content="https://pred-event.github.io/">
+<meta property="og:title" content="PRED: Proprioception-Aware Event-Stream Decomposition for Independently Moving Objects Segmentation and Forecasting on Humanoids">
+<meta property="og:description" content="Explore real event recordings from a humanoid and see how PRED separates moving objects from camera motion.">
+<meta name="theme-color" content="#09151e">
+<meta name="description" content="Explore how a humanoid uses its own motion to find and forecast moving objects in event camera recordings.">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="site.css">
+<script defer src="clips.js"></script>
+<script defer src="site.js"></script>
+<script defer src="recording.js"></script>
+<script defer src="guides.js"></script>
+<script defer src="stream.js"></script>
+</head>
+<body id="top">
+<div class="mast">
+<nav><div class="wrap row">
+<a class="logo" href="#top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="36" height="36" fill="#2157ce" aria-hidden="true"><circle cx="4" cy="16" r="1.4"/><circle cx="4" cy="24" r="1.4"/><circle cx="11" cy="10" r="2.4"/><circle cx="11" cy="20" r="2.4"/><circle cx="11" cy="30" r="2.4"/><circle cx="20" cy="6" r="3.4"/><circle cx="20" cy="16" r="3.4"/><circle cx="20" cy="26" r="3.4"/><circle cx="20" cy="35" r="3.4"/><circle cx="30" cy="10" r="3.6"/><circle cx="30" cy="20" r="3.6"/><circle cx="36" cy="30" r="3.4" fill="#ef5942"/></svg>PRED</a>
+<div class="links"><a href="#examples">Predictions</a><a href="#demo">Videos</a><a href="#method">Method</a><a href="#results">Results</a><a href="#cite">Citation</a></div>
+<a class="archive" href="https://arxiv.org/abs/2612.23708">arXiv <span>2612.23708</span></a>
+</div></nav>
+<header class="wrap">
+<div class="intro">
+<div class="eyebrow">Humanoid perception <i></i> Event vision</div><h1><span>PRED</span> Proprioception-Aware<br>Event-Stream Decomposition</h1>
+<p class="subtitle">With 50 milliseconds of events and a sense of its own motion, a humanoid can identify moving objects and forecast their masks 100 milliseconds ahead.</p>
+<div class="actions">
+<a class="primary" href="https://arxiv.org/pdf/2612.23708"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M8 12h8M8 16h6"/></svg>Read paper</a>
+<a href="#demo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5 20 12 6 20.5z"/></svg>Watch demo</a>
+<a href="#cite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5H3v8h5q0 4-4 6M21 5h-7v8h5q0 4-4 6"/></svg>Cite</a>
+</div></div>
+<figure class="sensor">
+<canvas id="events" role="img" aria-label="Sampled brightness changes in a head-mounted H2 camera recording. Cyan shows increases, coral shows decreases. Depth represents time. Gold brackets mark the largest predicted moving region."></canvas>
+<noscript><img src="examples/best_a_events.png" alt="Events during the H2 turn"></noscript>
+<figcaption>
+<div class="stream-text"><span>Physical H2 · 0.25×</span><span>Move to rotate</span><button id="guideToggle" aria-pressed="true" aria-label="Show predicted motion outline">Mask</button></div>
+<div class="transport">
+<button id="pause" aria-label="Pause event stream"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="playing" d="M4 3h4v14H4zM12 3h4v14h-4z"/><path class="paused" d="M5 2l13 8L5 18z"/></svg></button>
+<input id="scrub" type="range" min="0" max="1000" value="560" aria-label="Recording position">
+<span id="elapsed">1.26 s</span>
+<button id="view">Front view</button>
+</div></figcaption>
+</figure>
+</header>
+<div class="credits wrap"><div class="names"><span>Guanxiang Jing<sup>1</sup></span><span>Zhiling Chen<sup>1</sup></span><span>Jingzhan Ge<sup>1</sup></span><span>Ruimin Chen<sup>1</sup></span><span>Mohsen Imani<sup>2</sup></span><span>Farhad Imani<sup>1</sup></span></div>
+<div class="affil"><span><sup>1</sup> University of Connecticut</span><span><sup>2</sup> University of California, Irvine</span></div>
+</div></div>
+<main>
+<section class="findings" aria-label="Performance metrics"><div class="wrap">
+<div><small>Physical H2 · Walking</small><strong>6.4×</strong><p>Fewer pixels marked as moving during a walk through an empty scene, down from 4.21% to 0.66%.</p></div>
+<div><small>Simulation · Segmentation</small><strong>+5.3<span> pts</span></strong><p>Higher object recall on H2. The same approach gains 5.1 points on G1.</p></div>
+<div><small>Simulation · 100 ms forecast</small><strong>+5.6<span> pts</span></strong><p>Higher object recall on G1, with a 3.5-point gain on H2.</p></div>
+</div><p class="wrap">Event only uses the same network trained on camera events alone. All gains compare PRED with this baseline. Physical H2 results use offline recordings and seed 0. Simulation averages three seeds.</p></section>
+<section id="examples" class="wrap">
+<div class="kicker">Physical H2 · Segmentation and forecasting</div><div class="row toolbar">
+<h2>Through the robot’s eyes</h2>
+<button id="compare" hidden aria-pressed="false"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 1v18M6 7l-3 3 3 3m8-6 3 3-3 3M3 10h14"/></svg><span>Compare masks</span></button>
+</div>
+<div role="group" aria-label="Select a recorded scene">
+<input type="radio" name="scene" id="a" checked><input type="radio" name="scene" id="b"><input type="radio" name="scene" id="c">
+<div class="tabs"><label for="a">Passing person</label><label for="b">Rolling ball</label><label for="c">Close-up</label></div>
+<div id="wipe" hidden>
+<div class="images">
+<img id="ours" alt="PRED current mask">
+<img id="baseline" alt="Event only current mask">
+<b>Event only</b><b>PRED</b>
+<i aria-hidden="true"></i>
+<input type="range" aria-label="Reveal the Event only prediction over PRED" min="0" max="100" value="50">
+</div><p>Drag the divider to compare the two current masks.</p>
+</div>
+<div class="scene a"><div class="panels"><figure><a href="examples/best_a_events.png"><img src="examples/best_a_events.png" alt="Events for a person passing a turning robot"></a><figcaption>Raw events<small>Input</small></figcaption></figure>
+<figure><a href="examples/best_b_event_only.png"><img src="examples/best_b_event_only.png" alt="Event only mask for a person passing a turning robot"></a><figcaption>Event only<small>31.1%</small></figcaption></figure>
+<figure><a href="examples/best_b_pred.png"><img src="examples/best_b_pred.png" alt="PRED for a person passing a turning robot"></a><figcaption>PRED · Now<small>80.4%</small></figcaption></figure>
+<figure><a href="examples/best_c_forecast.png"><img src="examples/best_c_forecast.png" alt="PRED +100 ms for a person passing a turning robot"></a><figcaption>PRED +100 ms<small>69.6%</small></figcaption></figure>
+</div><p>As the robot turns, the whole room sweeps across the sensor. PRED uses the robot’s own motion to isolate the passing person.</p></div>
+<div class="scene b"><div class="panels"><figure><a href="examples/1_events.png"><img src="examples/1_events.png" alt="Events for a football rolling past a turning robot"></a><figcaption>Raw events<small>Input</small></figcaption></figure>
+<figure><a href="examples/1_event_only_t.png"><img src="examples/1_event_only_t.png" alt="Event only mask for a football rolling past a turning robot"></a><figcaption>Event only<small>43.2%</small></figcaption></figure>
+<figure><a href="examples/1_pred_t.png"><img src="examples/1_pred_t.png" alt="PRED for a football rolling past a turning robot"></a><figcaption>PRED · Now<small>88.0%</small></figcaption></figure>
+<figure><a href="examples/1_pred_100.png"><img src="examples/1_pred_100.png" alt="PRED +100 ms for a football rolling past a turning robot"></a><figcaption>PRED +100 ms<small>54.2%</small></figcaption></figure>
+</div><p>The orange mask locates the rolling football. The purple mask shows where PRED expects it 100 milliseconds later.</p></div>
+<div class="scene c"><div class="panels"><figure><a href="examples/3_events.png"><img src="examples/3_events.png" alt="Events for a nearby person seen while walking"></a><figcaption>Raw events<small>Input</small></figcaption></figure>
+<figure><a href="examples/3_event_only_t.png"><img src="examples/3_event_only_t.png" alt="Event only mask for a nearby person seen while walking"></a><figcaption>Event only<small>70.4%</small></figcaption></figure>
+<figure><a href="examples/3_pred_t.png"><img src="examples/3_pred_t.png" alt="PRED for a nearby person seen while walking"></a><figcaption>PRED · Now<small>63.2%</small></figcaption></figure>
+<figure><a href="examples/3_pred_100.png"><img src="examples/3_pred_100.png" alt="PRED +100 ms for a nearby person seen while walking"></a><figcaption>PRED +100 ms<small>68.0%</small></figcaption></figure>
+</div><p>A pedestrian passes close to the walking robot. The green outline shows where the prediction misses part of the person.</p></div>
+</div>
+<div class="key"><span style="--swatch:#ea912b">Current mask</span><span style="--swatch:#9935b8">Forecast</span><span style="--swatch:#22804f">Human label</span></div>
+
+<p class="meta">Offline evaluation. Scores show the intersection over union of each mask with the hand-checked label.</p>
+</section>
+<section id="demo" class="block"><div class="wrap"><p class="kicker">Physical H2 · Offline evaluation</p>
+<h2>What moves when the robot moves?</h2>
+<p id="description">Both models trained in simulation. Event only uses the camera stream alone. PRED also uses the robot’s body motion. These 18 clips show offline predictions on H2 at the original recording speed.</p>
+<div id="chapters" role="group" aria-label="Choose a scene"></div>
+<div class="film"><div class="film-labels"><span>Raw events</span><span>Event only</span><span>PRED</span></div><video controls muted playsinline preload="none" poster="comparisons/h2_turning_football_person_c.jpg" width="960" height="240" aria-describedby="description guide" src="comparisons/h2_turning_football_person_c.mp4"></video></div><div class="legend"><span>Independent motion</span><span>Robot body</span></div>
+<div class="reel"><span id="count"></span><button id="prev" aria-label="Previous clip">←</button>
+<select id="clip" aria-label="Choose a clip"></select><button id="next" aria-label="Next clip">→</button></div>
+<p id="guide"></p>
+</div></section>
+<section id="method" class="band"><div class="wrap split">
+<figure class="portrait"><img src="scene.png" alt="The physical H2 standing with a football and tennis balls in the recording area" loading="lazy"><figcaption>Unitree H2 · Physical recording setup</figcaption></figure>
+<div><p class="kicker">Method</p><h2>What moved besides the robot?</h2>
+<p>When the robot turns, a stationary wall can trigger thousands of brightness changes in its event camera. PRED uses the robot’s own sensors to explain that motion.</p>
+<dl><dt>Align the events</dt><dd>Joint angles and inertial measurements tell us how the head camera moved. We use that estimate to align 50 milliseconds of events.</dd>
+<dt>Separate the moving objects</dt><dd>A recurrent network combines the original and aligned events with a model of the visible robot body to identify independently moving objects.</dd>
+<dt>Forecast their masks</dt><dd>The robot predicts its own movement. A learned correction accounts for additional motion before the model shifts the masks forward.</dd></dl>
+<details><summary>How to read the opening visualization</summary><p>The points come from a recorded H2 turn, sampled in 12.5-millisecond intervals and replayed at quarter speed. Cyan and coral show brightness increases and decreases. Depth represents elapsed time. Front view combines four intervals into one 50-millisecond window. The angled view shows five 50-millisecond intervals. Gold lines outline the largest connected region that PRED marks as moving, sampled every 50 milliseconds. The brackets help locate the passing person. PRED predicts motion without assigning a person label.</p></details><details><summary>View model architecture</summary><a href="overview.png"><img loading="lazy" src="overview.png" alt="From camera and body motion to segmentation and forecasting"></a></details>
+</div></div></section>
+<div class="wrap"><section id="results" class="split block">
+<div><div class="kicker">Results · Physical H2 offline</div><h2>Fewer false marks during motion</h2>
+<p>During walking, the share of pixels falsely marked as moving dropped from 4.21% with Event only to 0.66% with PRED. Across turning and walking, the share fell from 5.00% to 0.65% at matched pixel recall over three training seeds.</p>
+<details><summary>How did forecasting transfer to the robot?</summary><p>On the physical H2, the clearest gain was in current segmentation. On recorded football sequences, the learned forecast scored 20.0% intersection over union at 100 milliseconds. Copying the current mask scored 21.4%.</p></details></div>
+<div class="chart">
+<h3>Turning</h3><div class="bar baseline">Event only<i style="--w:54.4%"></i><span>2.72%</span></div><div class="bar pred">PRED<i style="--w:3.2%"></i><span>0.16%</span></div><h3>Walking</h3><div class="bar baseline">Event only<i style="--w:84.2%"></i><span>4.21%</span></div><div class="bar pred">PRED<i style="--w:13.2%"></i><span>0.66%</span></div><small>False pixels as a share of all pixels · Seed 0 · Same 0–5% scale</small></div>
+</section>
+<section class="split block">
+<div><div class="kicker">Simulation · H2 and G1</div><h2>Looking 100 milliseconds ahead</h2><p>Adding body motion to events raises forecast recall by 3.5 percentage points on H2 and 5.6 on G1. An object counts as found when its matched mask has an intersection over union above 0.5.</p><p>The gains also held in unseen scenes, with improvements of 3.2 points on H2 and 6.2 on G1.</p><details><summary>Evaluation details</summary><p>The simulated camera mount retains some look-ahead. On H2, the recall gain at 100 milliseconds was uncertain during turns and foot impacts.</p></details></div>
+<div><table><caption>Object recall in training layouts</caption><thead><tr><th>Model</th><th>Now</th><th>+50 ms</th><th>+100 ms</th></tr></thead><tbody>
+<tr><td>H2 · Event only</td><td>57.1%</td><td>32.8%</td><td>21.0%</td></tr>
+<tr><td>H2 · PRED</td><td>62.4%</td><td>38.2%</td><td>24.5%</td></tr>
+<tr><td>G1 · Event only</td><td>60.6%</td><td>38.3%</td><td>24.5%</td></tr>
+<tr><td>G1 · PRED</td><td>65.7%</td><td>45.7%</td><td>30.0%</td></tr>
+</tbody></table><small>Both models are averaged over three training seeds. Gains use unrounded values.</small></div>
+</section>
+
+<section id="cite" class="block"><div class="row"><h2>Citation</h2><div class="bibactions"><a href="pred.bib" download>Download .bib</a><button id="copy" hidden>Copy BibTeX</button></div></div>
+<pre id="bib">@misc{jing2026pred,
+  title = {{PRED}: Proprioception-Aware Event-Stream Decomposition for Independently Moving Objects Segmentation and Forecasting on Humanoids},
+  author = {Jing, Guanxiang and Chen, Zhiling and Ge, Jingzhan and Chen, Ruimin and Imani, Mohsen and Imani, Farhad},
+  year = {2026},
+  eprint = {2612.23708},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.RO},
+  url = {https://arxiv.org/abs/2612.23708}
+}</pre><span role="status" id="status"></span>
+</section></div></main>
+<footer class="wrap row"><a class="logo" href="#top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="36" height="36" fill="#2157ce" aria-hidden="true"><circle cx="4" cy="16" r="1.4"/><circle cx="4" cy="24" r="1.4"/><circle cx="11" cy="10" r="2.4"/><circle cx="11" cy="20" r="2.4"/><circle cx="11" cy="30" r="2.4"/><circle cx="20" cy="6" r="3.4"/><circle cx="20" cy="16" r="3.4"/><circle cx="20" cy="26" r="3.4"/><circle cx="20" cy="35" r="3.4"/><circle cx="30" cy="10" r="3.6"/><circle cx="30" cy="20" r="3.6"/><circle cx="36" cy="30" r="3.4" fill="#ef5942"/></svg>PRED</a><a href="https://arxiv.org/abs/2612.23708">arXiv:2612.23708</a><a href="#top">Back to top</a></footer>
+<dialog aria-label="Enlarged figure"><form method="dialog"><button>Close</button></form><img alt=""><p></p></dialog>
+</body></html>
